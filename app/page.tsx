@@ -1,5 +1,6 @@
 import { getContent } from "@/lib/db";
 import { hasCaseStudy, projectSlug } from "@/lib/slug";
+import { siteDescription, siteUrl } from "@/lib/site";
 import Nav from "@/components/site/Nav";
 import Hero from "@/components/site/Hero";
 import Marquee from "@/components/site/Marquee";
@@ -25,8 +26,15 @@ export default async function Home() {
     ...(settings.cvUrl ? [{ id: "l-cv", label: "Download CV", hint: "Link", href: settings.cvUrl, group: "Links" as const }] : []),
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "Person", name: settings.name, jobTitle: settings.role, url: siteUrl(),
+    description: siteDescription(settings), image: settings.avatar || undefined,
+    sameAs: [settings.github, settings.linkedin].filter(Boolean), knowsAbout: skills.map((k) => k.name),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -right-48 -top-60 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--acc)_22%,transparent),transparent_65%)]" />
         <div className="relative mx-auto flex max-w-6xl flex-col gap-28 px-6 pb-24 sm:px-8">

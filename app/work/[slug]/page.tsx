@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,11 +12,19 @@ export async function generateStaticParams() {
   return projects.filter(hasCaseStudy).map((p) => ({ slug: projectSlug(p) }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { projects, settings } = await getContent();
   const p = projects.find((x) => projectSlug(x) === slug);
-  return p ? { title: `${p.title} | ${settings.name}`, description: p.summary } : {};
+  if (!p) return {};
+  const description = p.summary.length > 155 ? `${p.summary.slice(0, 155).replace(/\s+\S*$/, "")}…` : p.summary;
+  return {
+    title: p.title, // the layout adds " | Your Name"
+    description,
+    alternates: { canonical: `/work/${projectSlug(p)}` },
+    openGraph: { type: "article", siteName: settings.name, title: `${p.title} | ${settings.name}`, description, url: `/work/${projectSlug(p)}`, ...(p.cover ? { images: [p.cover] } : {}) },
+    twitter: { card: "summary_large_image", title: `${p.title} | ${settings.name}`, description, ...(p.cover ? { images: [p.cover] } : {}) },
+  };
 }
 
 export default async function CaseStudy({ params }: Props) {

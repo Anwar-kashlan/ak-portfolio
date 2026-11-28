@@ -14,6 +14,7 @@ export const settingsFields: Field[] = [
   { key: "headlineMain", label: "Headline", type: "text", wide: true, hint: "Plain part of the big headline" },
   { key: "headlineAccent", label: "Headline (accent colour part)", type: "text", wide: true },
   { key: "intro", label: "Intro paragraph", type: "textarea", wide: true },
+  { key: "seoDescription", label: "Search-result description (SEO)", type: "textarea", wide: true, hint: "About 120–155 characters, with your name, role and main skills. Empty = the intro paragraph is shortened." },
   { key: "location", label: "Location", type: "text" },
   { key: "email", label: "Email", type: "text" },
   { key: "phone", label: "Phone", type: "text" },

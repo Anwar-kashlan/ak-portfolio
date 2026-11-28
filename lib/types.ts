@@ -4,7 +4,7 @@ export type Settings = {
   name: string; role: string; headlineMain: string; headlineAccent: string; intro: string;
   location: string; email: string; phone: string; github: string; linkedin: string; cvUrl: string;
   avatar: string; openToWork: boolean; yearsExperience: number; nowBuilding: string; nowStudying: string;
-  theme: ThemeKey; accent: string;
+  theme: ThemeKey; accent: string; seoDescription?: string;
 };
 export type Project = {
   id: string; title: string; kind: string; summary: string; tags: string; year: string; link: string; featured: boolean;

@@ -11,6 +11,7 @@ export const defaults: Content = {
     avatar: "", openToWork: true, yearsExperience: 3,
     nowBuilding: "Sahlisoft ERP Cloud, multi-tenant ERP interfaces", nowStudying: "Master's in Computer Science",
     theme: "blue", accent: "",
+    seoDescription: "Mohammed Anwar Kashlan, software developer in Damascus building ERP, POS and real-time web platforms with React, Next.js and TypeScript.",
   },
   projects: [
     { id: "p1", title: "Sahlisoft POS", kind: "Desktop", summary: "Next.js point-of-sale packaged with Electron (Tauri supported): product browsing, cart, ticket/session management and checkout, with an offline workflow that syncs when the connection returns.", tags: "Next.js, Electron, TypeScript", year: "", link: "", featured: true,

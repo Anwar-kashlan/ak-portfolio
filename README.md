@@ -47,6 +47,11 @@ Without `DATABASE_URL` the site still runs (defaults), but saving is disabled.
 ## Analytics
 Vercel Web Analytics (cookieless) is included. After deploying, open the project in Vercel > Analytics and click Enable. It only collects on the deployed site, not on localhost, and `/admin` and `/login` are excluded.
 
+## SEO
+- Title, description, canonical link, Open Graph and Twitter cards come from `/admin` (see the SEO description field). Case studies get their own.
+- `app/opengraph-image.tsx` draws the share-preview picture; `sitemap.xml` and `robots.txt` are generated; the home page includes Person structured data.
+- Set `NEXT_PUBLIC_SITE_URL` to your final domain, then add the site to Google Search Console and submit `/sitemap.xml`.
+
 ## Structure
 - `lib/` data layer (db, auth, defaults, themes, field definitions)
 - `components/site/` public sections (Hero, Bento, Work, Journey, Contact)
